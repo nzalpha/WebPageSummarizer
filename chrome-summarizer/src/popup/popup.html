@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Summarizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Page Summarizer</h1>
+      <a href="#" id="options-link" title="Open Options">&#9881;</a>
+    </header>
+
+    <div class="field">
+      <label for="url-input">URL</label>
+      <input type="url" id="url-input" placeholder="https://example.com" />
+    </div>
+
+    <div class="field">
+      <label for="format-select">Export Format</label>
+      <select id="format-select">
+        <option value="docx">Word (.docx)</option>
+        <option value="pdf">PDF (.pdf)</option>
+      </select>
+    </div>
+
+    <button id="summarize-btn" class="btn btn-primary">Summarize</button>
+
+    <div id="spinner" class="spinner hidden" aria-label="Loading">
+      <div class="spinner-ring"></div>
+      <span>Generating summary…</span>
+    </div>
+
+    <div id="error-box" class="error-box hidden" role="alert"></div>
+
+    <div id="result-section" class="hidden">
+      <div class="char-info" id="char-info"></div>
+      <label for="summary-area">Summary Preview</label>
+      <textarea id="summary-area" rows="10" readonly></textarea>
+      <button id="download-btn" class="btn btn-success">Download</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
